@@ -8,13 +8,36 @@ const faqs = [
   { q: "Is there a warranty on ceramic coatings?", a: "Yes, we provide a 3–5 year warranty on all ceramic coating packages." },
 ];
 
+const emptyForm = { name: "", email: "", phone: "", subject: "", message: "" };
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
+  const [form, setForm] = useState(emptyForm);
   const [sent, setSent] = useState(false);
   const [open, setOpen] = useState(null);
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const e = {};
+    if (!form.name.trim()) e.name = "Name is required";
+    if (!form.email.trim()) e.email = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
+    if (!form.phone.trim()) e.phone = "Phone number is required";
+    else if (!/^[+\d][\d\s-]{6,}$/.test(form.phone.trim())) e.phone = "Enter a valid phone number";
+    if (!form.subject.trim()) e.subject = "Subject is required";
+    if (!form.message.trim()) e.message = "Message is required";
+    else if (form.message.trim().length < 10) e.message = "Message must be at least 10 characters";
+    return e;
+  };
+
+  const handleChange = (k, v) => {
+    setForm(f => ({ ...f, [k]: v }));
+    if (errors[k]) setErrors(e => ({ ...e, [k]: "" }));
+  };
 
   const handleSubmit = () => {
-    if (!form.name || !form.email || !form.message) return;
+    const e = validate();
+    if (Object.keys(e).length) { setErrors(e); return; }
+    setErrors({});
     setSent(true);
   };
 
@@ -39,8 +62,8 @@ export default function Contact() {
 
             <div className="info-cards">
               {[
-                { icon: "📍", title: "Visit Us", lines: ["Glow X Auto Spa Attupuram Uchackada PO", "Thiruvananthapuram, 695506, Kerala"] },
-                { icon: "📞", title: "Call Us", lines: ["+91 8078484945", "Mon-Sat: 8AM - 7PM", "Sun: 8AM - 1PM"] },
+                { icon: "📍", title: "Visit Us", lines: ["Glow X Auto Spa Attupuram Poovar Uchackada PO", "Thiruvananthapuram 695506, Keralam"] },
+                { icon: "📞", title: "Call Us", lines: ["+91 8078484945", "Mon-Sat: 7AM - 7PM", "Sun: 9AM - 7PM"] },
                 { icon: "✉️", title: "Email Us", lines: ["glowxautospa@gmail.com", "Reply within 2 hours"] },
               ].map((c, i) => (
                 <div className="info-card card" key={i}>
@@ -76,7 +99,13 @@ export default function Contact() {
                 <div className="success-icon small">✓</div>
                 <h3>MESSAGE SENT!</h3>
                 <p>Thanks for reaching out, <strong>{form.name}</strong>! We'll get back to you at <strong>{form.email}</strong> within 2 hours.</p>
-                <button className="btn btn-outline" style={{marginTop: '20px'}} onClick={() => { setSent(false); setForm({name:'',email:'',phone:'',subject:'',message:''}); }}>Send Another</button>
+                <button
+                  className="btn btn-outline"
+                  style={{marginTop: '20px'}}
+                  onClick={() => { setSent(false); setForm(emptyForm); setErrors({}); }}
+                >
+                  Send Another
+                </button>
               </div>
             ) : (
               <>
@@ -84,28 +113,63 @@ export default function Contact() {
 
                 <div className="form-group">
                   <label>Your Name *</label>
-                  <input type="text" placeholder="John Doe" value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))} />
+                  <input
+                    type="text"
+                    placeholder="John Doe"
+                    value={form.name}
+                    onChange={e => handleChange("name", e.target.value)}
+                    className={errors.name ? "error" : ""}
+                  />
+                  {errors.name && <span className="err-msg">{errors.name}</span>}
                 </div>
 
                 <div className="form-row-contact">
                   <div className="form-group">
                     <label>Email *</label>
-                    <input type="email" placeholder="john@email.com" value={form.email} onChange={e => setForm(f => ({...f, email: e.target.value}))} />
+                    <input
+                      type="email"
+                      placeholder="john@email.com"
+                      value={form.email}
+                      onChange={e => handleChange("email", e.target.value)}
+                      className={errors.email ? "error" : ""}
+                    />
+                    {errors.email && <span className="err-msg">{errors.email}</span>}
                   </div>
                   <div className="form-group">
-                    <label>Phone</label>
-                    <input type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))} />
+                    <label>Phone *</label>
+                    <input
+                      type="tel"
+                      placeholder="+91 98765 43210"
+                      value={form.phone}
+                      onChange={e => handleChange("phone", e.target.value)}
+                      className={errors.phone ? "error" : ""}
+                    />
+                    {errors.phone && <span className="err-msg">{errors.phone}</span>}
                   </div>
                 </div>
 
                 <div className="form-group">
-                  <label>Subject</label>
-                  <input type="text" placeholder="e.g. Custom package inquiry" value={form.subject} onChange={e => setForm(f => ({...f, subject: e.target.value}))} />
+                  <label>Subject *</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Custom package inquiry"
+                    value={form.subject}
+                    onChange={e => handleChange("subject", e.target.value)}
+                    className={errors.subject ? "error" : ""}
+                  />
+                  {errors.subject && <span className="err-msg">{errors.subject}</span>}
                 </div>
 
                 <div className="form-group">
                   <label>Message *</label>
-                  <textarea placeholder="Tell us how we can help..." value={form.message} onChange={e => setForm(f => ({...f, message: e.target.value}))} rows={5} />
+                  <textarea
+                    placeholder="Tell us how we can help..."
+                    value={form.message}
+                    onChange={e => handleChange("message", e.target.value)}
+                    rows={5}
+                    className={errors.message ? "error" : ""}
+                  />
+                  {errors.message && <span className="err-msg">{errors.message}</span>}
                 </div>
 
                 <button className="btn btn-primary submit-btn" onClick={handleSubmit}>
@@ -121,7 +185,7 @@ export default function Contact() {
       <div className="map-placeholder">
         <div className="map-overlay">
           <span>📍</span>
-          <p>42 Auto Lane, Car Town · Thiruvananthapuram, Kerala</p>
+          <p>Glow X Auto Spa Attupuram Poovar Uchackada PO Thiruvananthapuram 695506, Keralam</p>
           <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="btn btn-outline" style={{marginTop: '12px', fontSize: '12px'}}>
             Open in Google Maps
           </a>

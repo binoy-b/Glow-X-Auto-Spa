@@ -22,7 +22,7 @@ export default function Footer({ navigate }) {
               </svg>
             </a>
             {/* Facebook */}
-            <a href="#" aria-label="Facebook" className="social-icon social-facebook">
+            <a href="https://www.facebook.com/61596771763888" target="_blank" aria-label="Facebook" className="social-icon social-facebook">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
               </svg>
@@ -64,10 +64,10 @@ export default function Footer({ navigate }) {
         <div className="footer-col">
           <h4>Contact</h4>
           <ul className="footer-contact">
-            <li>📍 Poovar Attupuram TVM 695506</li>
+            <li>📍 Attupuram Poovar Uchackada PO TVM 695506</li>
             <li>📞 +91 8078484945</li>
             <li>✉️ glowxautospa@gmail.com</li>
-            <li>🕐 Mon - Sat: 8AM - 7PM Sun: 8AM - 1PM</li>
+            <li>🕐 Mon - Sat: 7AM - 7PM Sun: 9AM - 7PM</li>
           </ul>
         </div>
       </div>

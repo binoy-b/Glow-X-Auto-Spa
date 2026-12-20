@@ -29,7 +29,7 @@ export default function About({ navigate }) {
             <div className="story-img-box">
               <div className="story-img-placeholder">
                 <span>EST.</span>
-                <strong>2025</strong>
+                <strong>2026</strong>
                 <span>Auto Spa</span>
               </div>
               <div className="story-img-badge">
@@ -44,7 +44,7 @@ export default function About({ navigate }) {
             <span className="accent-line" />
             <h2 className="section-title">WE STARTED<br />WITH A VISION</h2>
             <p>
-              In 2025, two friends opened Glow X with one mission: to give every vehicle the care it deserves.
+              In 2026, two friends opened Glow X with one mission: to give every vehicle the care it deserves.
               What started as a one-bay garage in downtown has grown into a premier auto spa facility
               trusted by thousands of vehicle owners across the region.
             </p>

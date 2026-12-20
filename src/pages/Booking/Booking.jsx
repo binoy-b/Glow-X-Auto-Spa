@@ -2,19 +2,18 @@ import { useState } from "react";
 import "./Booking.css";
 
 const serviceOptions = [
-  "Express Wash – ₹499",
-  "Interior Detail – ₹1,299",
-  "Full Detail – ₹2,499",
-  "Ceramic Coating – ₹8,999",
-  "Paint Correction – ₹5,499",
-  "Engine Bay Clean – ₹999",
+  "Express Wash – ₹299",
+  "Normal Wash – ₹499",
+  "Full Wash – ₹599",
+  "Ceramic Wash – ₹999",
+  "Detail Wash – ₹1499",
   "Custom Package",
 ];
 
 const timeSlots = [
-  "8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM",
+  "7:00 AM", "8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM",
   "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM",
-  "4:00 PM", "5:00 PM",
+  "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM",
 ];
 
 export default function Booking() {
@@ -205,14 +204,13 @@ export default function Booking() {
           <div className="booking-sidebar">
             <div className="booking-info card">
               <h4>📍 Find Us</h4>
-              <p>42 Auto Lane, Car Town<br />Thiruvananthapuram, Kerala</p>
+              <p>Glow X Auto Spa Attupuram Poovar Uchackada PO 695506<br />Thiruvananthapuram, Keralamm<br />Near Francis Xavier Church Attupuram</p>
             </div>
             <div className="booking-info card">
               <h4>🕐 Working Hours</h4>
               <ul>
-                <li><span>Mon – Fri</span><span>8AM – 7PM</span></li>
-                <li><span>Saturday</span><span>8AM – 6PM</span></li>
-                <li><span>Sunday</span><span>10AM – 4PM</span></li>
+                <li><span>Mon – Sat</span><span>7AM – 7PM</span></li>
+                <li><span>Sunday</span><span>9AM – 7PM</span></li>
               </ul>
             </div>
             <div className="booking-info card">
