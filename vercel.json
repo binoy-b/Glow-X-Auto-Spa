@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/billing",
+      "destination": "https://glow-x-auto-spa-billing.vercel.app/billing/"
+    },
+    {
+      "source": "/billing/:path*",
+      "destination": "https://glow-x-auto-spa-billing.vercel.app/billing/:path*"
+    }
+  ]
+}
