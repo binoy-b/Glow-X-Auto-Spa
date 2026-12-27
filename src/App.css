@@ -7,6 +7,13 @@
 }
 
 :root {
+  --billing-brand: #0057d9;
+  --billing-brand-600: #0048b8;
+  --billing-brand-soft: #e8f5fe;
+  --billing-sky: #6cd8fc;
+  --billing-brand-grad: linear-gradient(135deg, #0057d9 0%, #1fa2f2 100%);
+  --billing-brand-grad-hover: linear-gradient(135deg, #0048b8 0%, #1595e6 100%);
+
   --black: #000000;
   --deep: #020205;
   --surface: #08080f;
@@ -128,12 +135,15 @@ main { flex: 1; }
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--black);
+  background: var(--billing-brand-grad);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 87, 217, 0.35);
 }
 .btn-primary:hover {
-  background: var(--accent-bright);
-  box-shadow: 0 0 28px var(--accent-glow), 0 0 60px var(--accent-dim);
+  background: var(--billing-brand-grad-hover);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(0, 87, 217, 0.45);
   transform: translateY(-2px);
 }
 
@@ -143,29 +153,42 @@ main { flex: 1; }
   border: 1px solid var(--border-bright);
 }
 .btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-dim);
+  border-color: var(--billing-sky);
+  color: var(--billing-brand);
+  background: var(--billing-brand-soft);
 }
 
 .btn-red {
-  background: var(--red);
-  color: var(--white);
+  background: #fff;
+  color: var(--red);
+  border: 1px solid #fecaca;
 }
 .btn-red:hover {
-  background: #ff1a33;
-  box-shadow: 0 0 28px var(--red-glow);
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #dc2626;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.18);
   transform: translateY(-2px);
 }
 
 .btn-gold {
-  background: var(--accent);
-  color: var(--black);
+  background: var(--billing-brand-grad);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 87, 217, 0.35);
 }
 .btn-gold:hover {
-  background: var(--accent-bright);
-  box-shadow: 0 0 28px var(--accent-glow);
+  background: var(--billing-brand-grad-hover);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(0, 87, 217, 0.45);
   transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ── Card base ── */

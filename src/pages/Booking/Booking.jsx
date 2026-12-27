@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { submitLead } from "../../api";
 import "./Booking.css";
 
 const serviceOptions = [
@@ -23,11 +24,13 @@ export default function Booking() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = () => {
     const e = {};
     if (!form.name.trim())    e.name = "Name is required";
-    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
+    if (form.email.trim() && !/\S+@\S+\.\S+/.test(form.email)) e.email = "Enter a valid email";
     if (!form.phone.trim())   e.phone = "Phone number is required";
     if (!form.vehicle.trim()) e.vehicle = "Vehicle info is required";
     if (!form.service)        e.service = "Please select a service";
@@ -41,10 +44,19 @@ export default function Booking() {
     if (errors[k]) setErrors(e => ({...e, [k]: ""}));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const e = validate();
     if (Object.keys(e).length) { setErrors(e); return; }
-    setSubmitted(true);
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      await submitLead("bookings", form);
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -54,7 +66,7 @@ export default function Booking() {
           <div className="success-icon">✓</div>
           <h2>BOOKING CONFIRMED!</h2>
           <p>Thank you, <strong>{form.name}</strong>! Your appointment for <strong>{form.service.split('–')[0]}</strong> on <strong>{form.date}</strong> at <strong>{form.slot}</strong> has been received.</p>
-          <p style={{marginTop:'8px'}}>We'll confirm via email at <strong>{form.email}</strong> within 2 hours.</p>
+          <p style={{marginTop:'8px'}}>We'll confirm within 2 hours using {form.email ? <>email at <strong>{form.email}</strong></> : <>your phone number <strong>{form.phone}</strong></>}.</p>
           <button className="btn btn-primary" style={{marginTop: '32px'}} onClick={() => setSubmitted(false)}>Make Another Booking</button>
         </div>
       </div>
@@ -94,7 +106,7 @@ export default function Booking() {
                 {errors.name && <span className="err-msg">{errors.name}</span>}
               </div>
               <div className="form-group">
-                <label>Email Address *</label>
+                <label>Email Address (optional)</label>
                 <input
                   type="email"
                   placeholder="john@email.com"
@@ -195,8 +207,9 @@ export default function Booking() {
               />
             </div>
 
-            <button className="btn btn-red submit-btn" onClick={handleSubmit}>
-              Confirm Pre-Booking →
+            {submitError && <p className="err-msg" role="alert">{submitError}</p>}
+            <button className="btn btn-primary submit-btn" onClick={handleSubmit} disabled={submitting}>
+              {submitting ? "Submitting..." : "Confirm Pre-Booking →"}
             </button>
           </div>
 
@@ -220,7 +233,7 @@ export default function Booking() {
             </div>
             <div className="booking-note">
               <span className="label">Note</span>
-              <p>Bookings are confirmed within 2 hours via email. Cancellations must be made 24 hours in advance.</p>
+              <p>We'll contact you within 2 hours to confirm your booking. Cancellations must be made 24 hours in advance.</p>
             </div>
           </div>
         </div>

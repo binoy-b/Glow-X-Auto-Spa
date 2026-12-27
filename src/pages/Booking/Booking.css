@@ -108,14 +108,16 @@
 }
 
 .slot-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--billing-sky);
+  color: var(--billing-brand-600);
+  background: var(--billing-brand-soft);
 }
 
 .slot-btn.selected {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--black);
+  background: var(--billing-brand-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 87, 217, 0.35);
 }
 
 .submit-btn {

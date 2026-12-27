@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { submitLead } from "../../api";
 import "./Contact.css";
 
 const faqs = [
@@ -15,12 +16,13 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [open, setOpen] = useState(null);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Name is required";
-    if (!form.email.trim()) e.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
+    if (form.email.trim() && !/\S+@\S+\.\S+/.test(form.email)) e.email = "Enter a valid email";
     if (!form.phone.trim()) e.phone = "Phone number is required";
     else if (!/^[+\d][\d\s-]{6,}$/.test(form.phone.trim())) e.phone = "Enter a valid phone number";
     if (!form.subject.trim()) e.subject = "Subject is required";
@@ -34,11 +36,20 @@ export default function Contact() {
     if (errors[k]) setErrors(e => ({ ...e, [k]: "" }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const e = validate();
     if (Object.keys(e).length) { setErrors(e); return; }
     setErrors({});
-    setSent(true);
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      await submitLead("enquiries", form);
+      setSent(true);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -98,7 +109,7 @@ export default function Contact() {
               <div className="form-success">
                 <div className="success-icon small">✓</div>
                 <h3>MESSAGE SENT!</h3>
-                <p>Thanks for reaching out, <strong>{form.name}</strong>! We'll get back to you at <strong>{form.email}</strong> within 2 hours.</p>
+                <p>Thanks for reaching out, <strong>{form.name}</strong>! We'll get back to you within 2 hours{form.phone ? <> at <strong>{form.phone}</strong></> : ""}.</p>
                 <button
                   className="btn btn-outline"
                   style={{marginTop: '20px'}}
@@ -125,7 +136,7 @@ export default function Contact() {
 
                 <div className="form-row-contact">
                   <div className="form-group">
-                    <label>Email *</label>
+                    <label>Email (optional)</label>
                     <input
                       type="email"
                       placeholder="john@email.com"
@@ -172,8 +183,9 @@ export default function Contact() {
                   {errors.message && <span className="err-msg">{errors.message}</span>}
                 </div>
 
-                <button className="btn btn-primary submit-btn" onClick={handleSubmit}>
-                  Send Message →
+                {submitError && <p className="err-msg" role="alert">{submitError}</p>}
+                <button className="btn btn-primary submit-btn" onClick={handleSubmit} disabled={submitting}>
+                  {submitting ? "Sending..." : "Send Message →"}
                 </button>
               </>
             )}

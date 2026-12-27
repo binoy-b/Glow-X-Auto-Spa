@@ -99,17 +99,19 @@
 .nav-link.active { color: var(--accent); }
 
 .nav-cta {
-  background: var(--red) !important;
+  background: var(--billing-brand-grad) !important;
   color: var(--white) !important;
   padding: 9px 22px;
   margin-left: 10px;
-  border-radius: var(--radius);
+  border-radius: 9px;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 87, 217, 0.35);
 }
 .nav-cta::after { display: none; }
 .nav-cta:hover {
-  background: #ff1a33 !important;
+  background: var(--billing-brand-grad-hover) !important;
   color: var(--white) !important;
-  box-shadow: 0 0 22px var(--red-glow);
+  box-shadow: 0 4px 14px rgba(0, 87, 217, 0.45);
   transform: translateY(-1px);
 }
 

@@ -12,8 +12,8 @@ import "./App.css";
 export default function App() {
   // Set to "coming-soon" to show that page first,
   // or "home" to go straight to the main site.
-  const [page, setPage] = useState("coming-soon");
-  // const [page, setPage] = useState("home");
+  // const [page, setPage] = useState("coming-soon");
+  const [page, setPage] = useState("home");
 
   const navigate = (p) => {
     setPage(p);

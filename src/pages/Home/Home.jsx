@@ -104,7 +104,7 @@ export default function Home({ navigate }) {
             <p className="section-sub">Secure your spot today and experience the Glow X standard.</p>
           </div>
           <div className="cta-band-actions">
-            <button className="btn btn-red" onClick={() => navigate("booking")}>Pre-Book Now</button>
+            <button className="btn btn-primary" onClick={() => navigate("booking")}>Pre-Book Now</button>
             <button className="btn btn-outline" onClick={() => navigate("contact")}>Contact Us</button>
           </div>
         </div>
